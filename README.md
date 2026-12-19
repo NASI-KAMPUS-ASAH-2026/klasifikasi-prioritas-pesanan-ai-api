@@ -147,8 +147,89 @@ Pengujian dapat dilakukan melalui dokumentasi interaktif FastAPI:
 
 Proses pengelolaan pesanan pada UMKM Nasi Kampus Samarinda membutuhkan perhatian terhadap jumlah porsi dan waktu pemesanan agar setiap pesanan dapat dipersiapkan sesuai kebutuhan pelanggan.
 
-Pesanan dengan jumlah porsi besar atau waktu persiapan yang singkat membutuhkan perhatian lebih tinggi. Oleh karena itu, dikembangkan model Machine Learning untuk mengklasifikasikan prioritas pesanan ke dalam tiga kategori, yaitu Normal, Sedang, dan Tinggi.
+Pesanan dengan jumlah porsi besar atau waktu persiapan yang singkat membutuhkan penanganan lebih awal. Namun, penentuan prioritas secara manual berpotensi menyebabkan pesanan yang membutuhkan perhatian lebih tidak teridentifikasi dengan baik.
 
-Model ini diharapkan dapat membantu pihak UMKM dalam mengidentifikasi pesanan yang membutuhkan penanganan lebih awal sehingga proses pengelolaan pesanan menjadi lebih terarah.
+Oleh karena itu, dikembangkan model Machine Learning untuk mengklasifikasikan prioritas pesanan ke dalam tiga kategori, yaitu **Normal, Sedang, dan Tinggi**.
+
+Model menggunakan informasi total porsi dan lead time pesanan sebagai fitur untuk membantu proses identifikasi prioritas pesanan.
+
+## Dataset dan Sumber Data
+
+Dataset yang digunakan merupakan dataset pesanan UMKM Nasi Kampus Samarinda yang disiapkan dan diolah oleh tim Data Science dalam proyek Capstone ASAH 2026.
+
+Karakteristik dataset:
+- Jumlah data awal: 997 baris data item pesanan.
+- Jumlah pesanan unik: 500 pesanan.
+- Data dikelompokkan berdasarkan ID pesanan untuk memperoleh informasi pada tingkat pesanan.
+- Target klasifikasi terdiri dari tiga kategori: Normal, Sedang, dan Tinggi.
+
+Dataset digunakan untuk pengembangan dan evaluasi model klasifikasi prioritas pesanan.
+
+## Data Preprocessing
+
+Sebelum digunakan dalam proses pelatihan model, dilakukan beberapa tahapan preprocessing sebagai berikut:
+
+1. **Pemeriksaan Dataset**  
+   Memeriksa struktur data, tipe data, nilai kosong, dan duplikasi pada dataset.
+
+2. **Agregasi Data Pesanan**  
+   Mengelompokkan data berdasarkan `id_pesanan` untuk memperoleh total porsi pada setiap pesanan.
+
+3. **Validasi Label**  
+   Memastikan setiap pesanan memiliki satu kategori prioritas yang konsisten.
+
+4. **Pemilihan Fitur**  
+   Menggunakan dua fitur utama, yaitu:
+   - `total_porsi`: jumlah keseluruhan porsi dalam satu pesanan.
+   - `lead_time_hari`: jarak waktu antara tanggal pemesanan dan tanggal pesanan dibutuhkan.
+
+5. **Pembagian Dataset**  
+   Dataset dibagi menjadi 80% data training dan 20% data testing menggunakan stratified train-test split dengan `random_state=42` untuk mempertahankan proporsi kelas.
+
+## Pengembangan dan Evaluasi Model
+
+Pada tahap pengembangan, dilakukan perbandingan terhadap dua algoritma Machine Learning, yaitu Logistic Regression dan Random Forest Classifier.
+
+Kedua model dievaluasi menggunakan data pengujian yang sama dengan metrik evaluasi yang sama.
+
+### Hasil Perbandingan Model
+
+| Model | Accuracy | Macro F1-Score |
+|---|---:|---:|
+| Logistic Regression | 90% | 0.83 |
+| Random Forest | 100% | 1.00 |
+
+### Model Terpilih
+
+Berdasarkan hasil evaluasi, Random Forest Classifier dipilih sebagai model terbaik karena memperoleh nilai accuracy dan macro F1-score yang lebih tinggi pada dataset pengujian.
+
+Model ini kemudian disimpan menggunakan Joblib dalam format `.pkl` untuk digunakan pada REST API.
+
+### Fitur Model
+
+| Fitur | Keterangan |
+|---|---|
+| `total_porsi` | Jumlah total porsi dalam pesanan |
+| `lead_time_hari` | Jarak hari antara pemesanan dan tanggal dibutuhkan |
+
+### Catatan Evaluasi
+
+Label prioritas pada dataset dibentuk menggunakan aturan berdasarkan jumlah porsi dan lead time. Oleh karena itu, hasil evaluasi menunjukkan kemampuan model dalam mempelajari aturan pelabelan pada dataset yang digunakan.
+
+Hasil tersebut belum dapat dianggap sebagai jaminan akurasi pada data operasional nyata. Pengujian lebih lanjut menggunakan label prioritas berdasarkan kondisi aktual dan validasi dari pihak UMKM diperlukan untuk mengukur kemampuan generalisasi model.
+
+## Deployment API
+
+Saat ini, REST API dapat dijalankan secara lokal menggunakan FastAPI dan Uvicorn.
+
+Untuk mengakses API dari aplikasi web melalui internet, API perlu di-deploy ke layanan hosting yang mendukung aplikasi Python.
+
+Setelah proses deployment selesai, bagian ini dapat diperbarui dengan informasi berikut:
+
+- **Production Base URL:** URL API hasil deployment.
+- **Dokumentasi API:** URL dokumentasi Swagger UI (`/docs`).
+- **Status API:** Aktif dan dapat diakses oleh backend aplikasi web.
+
+Sebelum deployment selesai, API hanya dapat diakses melalui alamat lokal yang digunakan saat menjalankan server.
 
 **Nasi Kampus Samarinda — Capstone Project ASAH 2026 (A26-CS079)**
