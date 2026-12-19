@@ -188,9 +188,14 @@ Sebelum digunakan dalam proses pelatihan model, dilakukan beberapa tahapan prepr
 
 ## Pengembangan dan Evaluasi Model
 
-Pada tahap pengembangan, dilakukan perbandingan terhadap dua algoritma Machine Learning, yaitu Logistic Regression dan Random Forest Classifier.
+Pada tahap pengembangan, dilakukan perbandingan terhadap dua algoritma Machine Learning, yaitu **Logistic Regression** dan **Random Forest Classifier**.
 
-Kedua model dievaluasi menggunakan data pengujian yang sama dengan metrik evaluasi yang sama.
+Kedua algoritma dipilih untuk mengetahui pendekatan yang lebih sesuai dalam melakukan klasifikasi prioritas pesanan berdasarkan fitur `total_porsi` dan `lead_time_hari`.
+
+- **Logistic Regression** digunakan sebagai model pembanding dengan pendekatan klasifikasi linear. Model ini menjadi baseline untuk mengetahui kemampuan pemisahan kelas berdasarkan hubungan linear antarfitur.
+- **Random Forest Classifier** digunakan sebagai model pembanding berbasis ensemble learning yang menggabungkan beberapa decision tree. Model ini mampu mempelajari pola dan hubungan non-linear antara fitur masukan dengan kategori prioritas pesanan.
+
+Kedua model dilatih dan dievaluasi menggunakan pembagian dataset yang sama, yaitu 80% data training dan 20% data testing dengan stratifikasi serta `random_state=42`.
 
 ### Hasil Perbandingan Model
 
@@ -199,12 +204,24 @@ Kedua model dievaluasi menggunakan data pengujian yang sama dengan metrik evalua
 | Logistic Regression | 90% | 0.83 |
 | Random Forest | 100% | 1.00 |
 
-### Model Terpilih
+### Alasan Pemilihan Model Terbaik
 
-Berdasarkan hasil evaluasi, Random Forest Classifier dipilih sebagai model terbaik karena memperoleh nilai accuracy dan macro F1-score yang lebih tinggi pada dataset pengujian.
+Berdasarkan hasil evaluasi, **Random Forest Classifier dipilih sebagai model terbaik** untuk digunakan dalam REST API klasifikasi prioritas pesanan.
 
-Model ini kemudian disimpan menggunakan Joblib dalam format `.pkl` untuk digunakan pada REST API.
+Beberapa pertimbangan pemilihannya adalah:
 
+1. Memperoleh accuracy sebesar 100% pada data pengujian, lebih tinggi dibandingkan Logistic Regression sebesar 90%.
+2. Memperoleh macro F1-score sebesar 1.00, menunjukkan hasil evaluasi yang lebih baik dalam mengklasifikasikan ketiga kategori prioritas pada data pengujian.
+3. Memiliki kemampuan mempelajari pola hubungan non-linear antara jumlah porsi dan lead time yang dapat digunakan dalam proses klasifikasi.
+4. Memberikan hasil evaluasi terbaik dibandingkan model pembanding berdasarkan metrik yang digunakan.
+
+Dengan pertimbangan tersebut, Random Forest dipilih dan disimpan menggunakan Joblib dalam format `.pkl` untuk digunakan pada REST API.
+
+### Catatan Evaluasi
+
+Label prioritas pada dataset dibentuk menggunakan aturan berdasarkan jumlah porsi dan lead time. Oleh karena itu, hasil evaluasi menunjukkan kemampuan model dalam mempelajari aturan pelabelan pada dataset yang digunakan.
+
+Hasil tersebut belum dapat dianggap sebagai jaminan akurasi pada data operasional nyata. Pengujian lebih lanjut menggunakan label prioritas berdasarkan kondisi aktual dan validasi dari pihak UMKM diperlukan untuk mengukur kemampuan generalisasi model.
 ### Fitur Model
 
 | Fitur | Keterangan |
