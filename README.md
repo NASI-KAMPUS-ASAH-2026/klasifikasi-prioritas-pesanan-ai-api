@@ -143,4 +143,12 @@ Pengujian dapat dilakukan melalui dokumentasi interaktif FastAPI:
 
 ---
 
+## Permasalahan yang Diselesaikan
+
+Proses pengelolaan pesanan pada UMKM Nasi Kampus Samarinda membutuhkan perhatian terhadap jumlah porsi dan waktu pemesanan agar setiap pesanan dapat dipersiapkan sesuai kebutuhan pelanggan.
+
+Pesanan dengan jumlah porsi besar atau waktu persiapan yang singkat membutuhkan perhatian lebih tinggi. Oleh karena itu, dikembangkan model Machine Learning untuk mengklasifikasikan prioritas pesanan ke dalam tiga kategori, yaitu Normal, Sedang, dan Tinggi.
+
+Model ini diharapkan dapat membantu pihak UMKM dalam mengidentifikasi pesanan yang membutuhkan penanganan lebih awal sehingga proses pengelolaan pesanan menjadi lebih terarah.
+
 **Nasi Kampus Samarinda — Capstone Project ASAH 2026 (A26-CS079)**
