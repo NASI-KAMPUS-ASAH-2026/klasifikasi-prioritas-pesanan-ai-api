@@ -1,4 +1,4 @@
-# Nasi Kampus AI API
+# Klasifikasi Prioritas Pesanan API
 
 REST API untuk klasifikasi prioritas pesanan UMKM **Nasi Kampus Samarinda** menggunakan algoritma **Random Forest Classifier** yang dikembangkan dengan Python, Scikit-learn, dan FastAPI.
 
